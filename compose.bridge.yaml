@@ -1,0 +1,21 @@
+services:
+  mcp:
+    build: .
+    restart: unless-stopped
+    networks:
+      proxy:
+        aliases: [openlist-mcp-http]
+    environment:
+      MCP_BIND: 0.0.0.0
+    volumes:
+      - ./private/openlist.json:/run/openlist.json:ro
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp:rw,noexec,nosuid,size=16m"]
+    pids_limit: 96
+    mem_limit: 512m
+networks:
+  proxy:
+    external: true
+    name: ${PROXY_NETWORK:?set PROXY_NETWORK}

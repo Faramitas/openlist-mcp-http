@@ -1,0 +1,10 @@
+.env
+private/
+__pycache__/
+
+.env.*
+codex.toml
+nginx-location.conf
+*.pem
+*.key
+*.pyc

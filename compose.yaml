@@ -1,0 +1,15 @@
+services:
+  mcp:
+    build: .
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      MCP_BIND: 127.0.0.1
+    volumes:
+      - ./private/openlist.json:/run/openlist.json:ro
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp:rw,noexec,nosuid,size=16m"]
+    pids_limit: 96
+    mem_limit: 512m

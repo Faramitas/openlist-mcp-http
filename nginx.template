@@ -1,0 +1,12 @@
+# Add inside the HTTPS server block for the dedicated MCP domain.
+location = /mcp {
+    proxy_pass http://UPSTREAM:5245;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header Authorization $http_authorization;
+    proxy_set_header Connection "";
+    proxy_buffering off;
+    proxy_cache off;
+    proxy_read_timeout 300s;
+    client_max_body_size 1m;
+}
