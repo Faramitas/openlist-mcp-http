@@ -1,0 +1,43 @@
+{
+  "name": "openlist-mcp-workers",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "node --test test/*.test.js",
+    "check": "wrangler deploy --dry-run",
+    "smoke": "wrangler deploy --dry-run --outdir dist && node test/smoke.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "miniflare": "5.20261217.1",
+    "wrangler": "4.177.0"
+  },
+  "cloudflare": {
+    "bindings": {
+      "OPENLIST_URL": {
+        "description": "OpenList 的 HTTPS 站点根地址，支持子路径。不要加 /api 或 /mcp。"
+      },
+      "OPENLIST_USERNAME": {
+        "description": "仅授权所需目录的 OpenList 普通账号。"
+      },
+      "OPENLIST_PASSWORD": {
+        "description": "专用账号的登录密码。需要 TOTP 的账号请改用 Docker 版。"
+      },
+      "MCP_TOKEN": {
+        "description": "独立的客户端访问令牌，用 openssl rand -hex 32 生成。保留副本，不要加 Bearer 前缀。"
+      },
+      "OPENLIST_MODE": {
+        "description": "默认 readonly 开放 7 个查询工具。organize 再启用移动、重命名等操作。"
+      }
+    }
+  }
+}

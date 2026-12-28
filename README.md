@@ -1,4 +1,21 @@
-# 在 Debian 上给 OpenList 接入远程 MCP
+# OpenList MCP HTTP
+
+通过 Streamable HTTP 把 OpenList 接入 Codex 等 MCP 客户端。默认提供 7 个只读工具，可选整理模式共 14 个工具。两种部署方式任选一种。
+
+## Cloudflare Workers 一键部署
+
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/Faramitas/openlist-mcp-http/tree/main/workers)
+
+已有可从公网访问的 OpenList HTTPS 站点时，点击按钮，填写站点地址、专用账号、密码和独立的 MCP 令牌。部署后连接 `https://你的Worker域名/mcp`，无需在服务器安装网关。
+
+**[查看 Workers 部署、权限和 Codex 接入指南](workers/README.md)**
+
+| 部署方式 | 适合的环境 | 凭据保存位置 |
+|---|---|---|
+| [Cloudflare Workers](workers/) | Cloudflare 可直接访问的 OpenList HTTPS 站点，账号密码登录 | Cloudflare Secrets |
+| [Docker](#docker) | OpenList 仅内网可用、需 TOTP 或希望自行运维 | 自己的 Debian 服务器 |
+
+## Docker
 
 适合已经有 Nginx、宝塔或 1Panel OpenResty 的单人私用服务器。Windows 上的 Codex 通过 HTTPS 访问 /mcp，网关用专用账号连接 OpenList 的普通 REST API，无需打开官方 MCP。请使用独立子域名，勿修改现有 OpenList 网站的根路径。
 
@@ -14,10 +31,10 @@
 
 ### 直接克隆
 
-如果服务器已配置该私有仓库的 GitHub SSH 读取权限，在目标目录执行以下命令。建议使用仅限本仓库的只读部署密钥。
+在服务器的目标目录执行以下命令。
 
 ~~~bash
-git clone git@github.com:Faramitas/openlist-mcp-http.git openlist-http
+git clone https://github.com/Faramitas/openlist-mcp-http.git openlist-http
 cd openlist-http
 sudo python3 configure.py
 sudo docker compose up -d --build
@@ -28,7 +45,7 @@ sudo cat nginx-location.conf
 
 ### 使用部署包
 
-也可以登录 GitHub 后在 [Releases](https://github.com/Faramitas/openlist-mcp-http/releases/latest) 下载附件 openlist-http.tar.gz。两种安装方式任选一种。
+也可以在 [Docker 部署包](https://github.com/Faramitas/openlist-mcp-http/releases/tag/v0.1.0) 下载附件 openlist-http.tar.gz。两种安装方式任选一种。
 
 把 openlist-http.tar.gz 上传到服务器个人主目录，在 SSH 终端执行。也可在 Windows PowerShell 的压缩包所在目录用 scp .\openlist-http.tar.gz 用户名@服务器地址:~/ 上传。
 
